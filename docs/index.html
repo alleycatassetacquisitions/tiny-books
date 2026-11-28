@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tiny Books | Alleycat</title>
+    <meta
+      name="description"
+      content="Templates and tooling for hand-folded Alleycat tiny books."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0c0d10;
+        --panel: #15171c;
+        --border: #2a2e38;
+        --text: #e8eaed;
+        --muted: #9aa3b2;
+        --accent: #c8f542;
+        --accent-dim: #98b832;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      a {
+        color: var(--accent);
+      }
+      a:hover {
+        color: var(--accent-dim);
+      }
+      .wrap {
+        max-width: 52rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 4rem;
+      }
+      header h1 {
+        font-size: clamp(1.75rem, 4vw, 2.25rem);
+        margin: 0 0 0.5rem;
+        letter-spacing: -0.02em;
+      }
+      header p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 40rem;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin: 1.5rem 0 2.5rem;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.55rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 0.95rem;
+        background: var(--panel);
+      }
+      .btn.primary {
+        border-color: var(--accent-dim);
+        background: #1a1f12;
+      }
+      #catalog {
+        display: grid;
+        gap: 1rem;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 1.25rem 1.35rem;
+      }
+      .card h2 {
+        margin: 0 0 0.35rem;
+        font-size: 1.15rem;
+      }
+      .meta {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 0.75rem;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 0.15rem 0.45rem;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        margin-right: 0.35rem;
+      }
+      .badge.official {
+        border-color: var(--accent-dim);
+        color: var(--accent);
+      }
+      .downloads {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+      }
+      footer {
+        margin-top: 3rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .error {
+        color: #f5a097;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Tiny Books</h1>
+        <p>
+          Open templates and a folding jig for Alleycat tiny books: event
+          booklets you print, score, and hand-fold. Download a format, adapt it,
+          and propose new layouts via GitHub.
+        </p>
+        <div class="actions">
+          <a class="btn primary" id="repo-link" href="#">GitHub repo</a>
+          <a class="btn" id="contrib-link" href="#">Contribute a format</a>
+        </div>
+      </header>
+      <main id="catalog" aria-live="polite"></main>
+      <footer>
+        Catalog data lives in
+        <code>catalog/formats.json</code>. Hardware jig files appear under
+        <code>jig/</code> as they ship.
+      </footer>
+    </div>
+    <script>
+      /** Set when publishing under your org (edit before first deploy if needed). */
+      const GITHUB_REPO = "alleycatassetacquisitions/tiny-books";
+      const BRANCH = "main";
+
+      const repoUrl = `https://github.com/${GITHUB_REPO}`;
+      document.getElementById("repo-link").href = repoUrl;
+      document.getElementById("contrib-link").href = `${repoUrl}/blob/${BRANCH}/CONTRIBUTING.md`;
+
+      const raw = (path) =>
+        `https://raw.githubusercontent.com/${GITHUB_REPO}/${BRANCH}/${path}`;
+      const blob = (path) =>
+        `https://github.com/${GITHUB_REPO}/blob/${BRANCH}/${path}`;
+
+      function formatDims(d) {
+        if (!d) return "Dimensions TBD";
+        const w = d.finished_width_mm;
+        const h = d.finished_height_mm;
+        const parts = [];
+        if (w != null && h != null) parts.push(`${w} × ${h} mm`);
+        if (d.sheet_size) parts.push(`sheet: ${d.sheet_size}`);
+        if (d.page_count != null) parts.push(`${d.page_count} pages`);
+        return parts.length ? parts.join(" · ") : "Dimensions TBD";
+      }
+
+      function card(fmt) {
+        const el = document.createElement("article");
+        el.className = "card";
+        const files = fmt.files || {};
+        const pdf = files.template_pdf;
+        const printReady = files.print_ready_pdf;
+        const indd = files.template_indd;
+        const readme = files.readme;
+
+        const rel = (p) => (p ? p.replace(/^\.\.\//, "") : "");
+        el.innerHTML = `
+          <h2>${fmt.name}</h2>
+          <div class="meta">
+            <span class="badge ${fmt.status || "community"}">${fmt.status || "community"}</span>
+            v${fmt.version || "0"} · ${formatDims(fmt.dimensions)}
+          </div>
+          <p>${fmt.summary || ""}</p>
+          <div class="downloads">
+            ${pdf ? `<a href="${raw(rel(pdf))}">PDF template (guides)</a>` : ""}
+            ${printReady ? `<a href="${raw(rel(printReady))}">Print-ready PDF</a>` : ""}
+            ${indd ? `<a href="${raw(rel(indd))}">InDesign (.indd)</a>` : ""}
+            ${readme ? `<a href="${blob(rel(readme))}">README</a>` : ""}
+          </div>
+          ${fmt.jig?.notes ? `<p class="meta" style="margin-top:0.75rem">Jig: ${fmt.jig.notes}</p>` : ""}
+        `;
+        return el;
+      }
+
+      async function loadCatalog() {
+        const root = document.getElementById("catalog");
+        try {
+          const res = await fetch("data/formats.json");
+          if (!res.ok) throw new Error(res.statusText);
+          const data = await res.json();
+          root.replaceChildren();
+          (data.formats || []).forEach((f) => root.appendChild(card(f)));
+          if (!data.formats?.length) {
+            root.innerHTML = "<p class='error'>No formats in catalog yet.</p>";
+          }
+        } catch (e) {
+          root.innerHTML = `<p class="error">Could not load catalog: ${e.message}. Open this site from GitHub Pages or run a local static server in <code>docs/</code>.</p>`;
+        }
+      }
+
+      loadCatalog();
+    </script>
+  </body>
+</html>
