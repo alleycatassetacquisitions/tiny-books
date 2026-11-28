@@ -4,7 +4,7 @@ Open templates and tooling for Alleycat **tiny books**, the hand-folded booklets
 
 | | |
 |---|---|
-| **Catalog site** | Enable Pages: repo **Settings → Pages → Branch `main` → `/docs`**. URL: `https://<org>.github.io/tiny-books/` |
+| **Catalog site** | Enable Pages: repo **Settings → Pages → Branch `main` → `/docs`**. URL: `https://alleycatassetacquisitions.github.io/tiny-books/` |
 | **Download templates** | Browse [formats/](formats/) or use the catalog site |
 | **Contribute a layout** | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
