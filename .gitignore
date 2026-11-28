@@ -1,0 +1,14 @@
+# InDesign lock / recovery
+~*
+*.idlk
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / local env
+.env
+.env.*
+
+# Large CAD exports (use Git LFS or Releases when added)
+# jig/**/*.f3d
