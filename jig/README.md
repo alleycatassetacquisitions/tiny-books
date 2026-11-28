@@ -15,11 +15,22 @@ jig/v1/
 
 The 3MF holds two bodies, in mm: 279.4 × 53.98 × 2.6 and 279.4 × 55.98 × 4.0.
 
+## Paper printer requirement
+
+This jig and print method are made for 8.5 x 11 in sheets. They only work if your paper printer produces exact 0.125 in (3.175 mm) margins. We use a professional printer for our books. Home printers tend to have inconsistent margins, so pages printed on them may not line up with the jig.
+
+If you adapt the templates or the jig for a home printer, we would love to include your version. See [CONTRIBUTING.md](../CONTRIBUTING.md) and name the printer you tested with.
+
 ## Print settings (draft)
 
 Printed on a Prusa XL. The 279.4 mm length fits its 360 mm bed.
 
 Material, infill, orientation, and tolerances are not documented yet.
+
+## Planned updates
+
+- Link to an assembly video, if one becomes available.
+- Step-by-step write-up of the assembly process.
 
 ## License
 

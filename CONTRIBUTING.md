@@ -6,11 +6,13 @@ We merge new **sizes and layouts** through pull requests so the catalog stays tr
 
 Create `formats/<your-id>/` (lowercase, hyphens). Minimum:
 
-- `README.md` — dimensions, paper, page count, fold sequence (text or photos)
-- `manifest.yaml` — same metadata as other formats (see `formats/alleycat-template/manifest.yaml`)
-- `templates/` — PDF and/or source (InDesign, etc.)
+- `README.md`: dimensions, paper, page count, fold sequence (text or photos)
+- `manifest.yaml`: same metadata as other formats (see `formats/alleycat-template/manifest.yaml`)
+- `templates/`: PDF and/or source (InDesign, etc.)
 
 Use a new `id` in `manifest.yaml`; do not overwrite an existing official format without discussion.
+
+Home-printer versions of templates and jigs are welcome. The official method needs exact 0.125 in (3.175 mm) margins ([details](jig/README.md#paper-printer-requirement)), so state your printer model and the margins it produced.
 
 ## 2. Update the catalog
 

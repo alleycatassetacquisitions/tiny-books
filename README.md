@@ -1,6 +1,6 @@
 # Tiny Books
 
-Open templates and tooling for Alleycat **tiny books** — hand-folded booklets we give away at events. One repo for InDesign/PDF layouts, the folding jig, and a small catalog site on **GitHub Pages**.
+Open templates and tooling for Alleycat **tiny books**, the hand-folded booklets we give away at events. One repo for InDesign/PDF layouts, the folding jig, and a small catalog site on **GitHub Pages**.
 
 | | |
 |---|---|
@@ -20,7 +20,9 @@ tiny-books/
 
 ## Quick start
 
-1. Open [formats/alleycat-template/templates/](formats/alleycat-template/templates/) — InDesign template plus PDF guide export.
+**Check your printer first:** the jig and print method are made for 8.5 x 11 in sheets and only work with exact 0.125 in (3.175 mm) paper margins. We use a professional printer. See the [printer requirement](jig/README.md#paper-printer-requirement). Home-printer adaptations are welcome.
+
+1. Open [formats/alleycat-template/templates/](formats/alleycat-template/templates/) for the InDesign template plus PDF guide export.
 2. Print, fold, and score; jig files are in [jig/v1/](jig/v1/).
 3. Propose new sizes via pull request into `formats/<your-id>/`.
 

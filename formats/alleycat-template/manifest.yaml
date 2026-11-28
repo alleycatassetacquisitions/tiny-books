@@ -5,14 +5,14 @@ version: "0.1.0"
 dimensions:
   finished_width_mm: null
   finished_height_mm: null
-  sheet_size: TBD
+  sheet_size: 8.5 x 11 in
   page_count: null
 files:
   template_indd: templates/Alleycat Tiny Book Template.indd
   template_pdf: templates/Alleycat Tiny Book Template.pdf
 jig:
   min_version: null
-  notes: Folding jig files are in jig/v1; print testing not yet documented.
+  notes: Folding jig files are in jig/v1; print testing not yet documented. Needs exact 0.125 in (3.175 mm) paper margins (we use a professional printer). Home-printer adaptations welcome.
 contributors:
   - github: alleycat
 tested: false
