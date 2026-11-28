@@ -1,0 +1,18 @@
+id: alleycat-template
+name: Alleycat Tiny Book (template)
+status: official
+version: "0.1.0"
+dimensions:
+  finished_width_mm: null
+  finished_height_mm: null
+  sheet_size: TBD
+  page_count: null
+files:
+  template_indd: templates/Alleycat Tiny Book Template.indd
+  template_pdf: templates/Alleycat Tiny Book Template.pdf
+jig:
+  min_version: null
+  notes: Folding jig files are in jig/v1; print testing not yet documented.
+contributors:
+  - github: alleycat
+tested: false

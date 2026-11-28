@@ -1,0 +1,52 @@
+{
+  "updated": "2026-11-28",
+  "formats": [
+    {
+      "id": "alleycat-template",
+      "name": "Alleycat Tiny Book (template)",
+      "status": "official",
+      "version": "0.1.0",
+      "summary": "Stripped InDesign master with guides for cover, spine, interior panels, and fold order.",
+      "dimensions": {
+        "finished_width_mm": null,
+        "finished_height_mm": null,
+        "sheet_size": "TBD",
+        "page_count": null
+      },
+      "files": {
+        "readme": "formats/alleycat-template/README.md",
+        "template_indd": "formats/alleycat-template/templates/Alleycat Tiny Book Template.indd",
+        "template_pdf": "formats/alleycat-template/templates/Alleycat Tiny Book Template.pdf"
+      },
+      "jig": {
+        "min_version": null,
+        "notes": "Folding jig files are in jig/v1; print testing not yet documented."
+      },
+      "contributors": ["alleycat"],
+      "tested": false
+    },
+    {
+      "id": "metagame-2026",
+      "name": "Metagame 2026 tiny book (print-ready)",
+      "status": "official",
+      "version": "1.0.0",
+      "summary": "Finished Metagame 2026 booklet PDF — download and print at 100% scale, then fold.",
+      "dimensions": {
+        "finished_width_mm": null,
+        "finished_height_mm": null,
+        "sheet_size": "TBD",
+        "page_count": null
+      },
+      "files": {
+        "readme": "formats/metagame-2026/README.md",
+        "print_ready_pdf": "formats/metagame-2026/templates/Alleycat x Metagame Tiny Book.pdf"
+      },
+      "jig": {
+        "min_version": null,
+        "notes": "Fold using the Alleycat template guide or the jig in jig/v1."
+      },
+      "contributors": ["alleycat"],
+      "tested": true
+    }
+  ]
+}

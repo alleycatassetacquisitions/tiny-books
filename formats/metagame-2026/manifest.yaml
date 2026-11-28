@@ -1,0 +1,17 @@
+id: metagame-2026
+name: Metagame 2026 tiny book (print-ready)
+status: official
+version: "1.0.0"
+dimensions:
+  finished_width_mm: null
+  finished_height_mm: null
+  sheet_size: TBD
+  page_count: null
+files:
+  print_ready_pdf: templates/Alleycat x Metagame Tiny Book.pdf
+jig:
+  min_version: null
+  notes: Fold using the Alleycat template guide or the jig in jig/v1.
+contributors:
+  - github: alleycat
+tested: true
